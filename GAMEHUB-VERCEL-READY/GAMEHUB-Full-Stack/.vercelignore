@@ -1,0 +1,11 @@
+node_modules
+.git
+data
+uploads
+docs
+server.js
+package.json
+package-lock.json
+*.sqlite
+.env
+.env.*
