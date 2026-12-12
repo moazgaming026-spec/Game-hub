@@ -27,4 +27,4 @@ $("#adminGameList").addEventListener("click",async e=>{const edit=e.target.close
 $("#cancelEdit").addEventListener("click",()=>{const f=$("#gameForm");f.reset();f.gameId.value="";$("#gameFormTitle").textContent="إضافة لعبة جديدة";$("#cancelEdit").classList.add("hidden")});
 $("#gameForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,id=f.gameId.value;const fd=new FormData(f);if(!fd.get("downloadUrl")&&!fd.get("gameFile").name){$("#adminMessage").textContent="أضف رابط تحميل رسميًا أو ملفًا مضغوطًا تملك حق توزيعه.";return}try{await api(id?"/api/games/"+id:"/api/games",{method:id?"PUT":"POST",body:fd});$("#adminMessage").textContent="تم حفظ بيانات اللعبة.";f.reset();f.gameId.value="";$("#gameFormTitle").textContent="إضافة لعبة جديدة";$("#cancelEdit").classList.add("hidden");await loadGames();await openAdmin()}catch(err){$("#adminMessage").textContent=err.message}});
 $("#year").textContent=new Date().getFullYear();
-(async()=>{await loadMe();await loadGames()})();
+(async()=>{try{await loadMe()}catch(e){}await loadGames()})();
